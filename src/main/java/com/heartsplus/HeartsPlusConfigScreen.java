@@ -14,7 +14,6 @@ import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 /**
  * Bundled flat settings screen, the fallback for a classpath without Cloth
@@ -163,7 +162,7 @@ public class HeartsPlusConfigScreen extends Screen {
 
 		ConfigSlider(int x, int y, int width, int height, double min, double max, double initial,
 				DoubleConsumer setter, DoubleFunction<Component> message) {
-			super(x, y, width, height, Component.empty(), Mth.clamp((initial - min) / (max - min), 0.0, 1.0));
+			super(x, y, width, height, Component.empty(), Math.clamp((initial - min) / (max - min), 0.0, 1.0));
 			this.min = min;
 			this.max = max;
 			this.setter = setter;

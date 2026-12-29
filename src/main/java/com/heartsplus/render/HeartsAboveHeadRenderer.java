@@ -3,13 +3,11 @@ package com.heartsplus.render;
 import com.heartsplus.HeartsPlusConfig;
 import com.heartsplus.HeartsPlusLog;
 import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.AddressMode;
-import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -27,12 +25,13 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureContents;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.client.renderer.texture.ReloadableTexture;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import org.slf4j.Logger;
@@ -163,7 +162,10 @@ public final class HeartsAboveHeadRenderer {
 		for (HeartType type : HeartType.values()) {
 			for (Identifier texture : type.fileTextures()) {
 				try {
-					textureManager.registerAndLoad(texture, new DefaultPackTexture(texture));
+					textureManager.registerProvider(texture, new DefaultPackTextureProvider());
+					// Load synchronously now, outside a frame: registration alone
+					// is lazy, and a mid-frame first upload stays blank.
+					textureManager.getTexture(texture);
 				} catch (Exception e) {
 					unavailableFileTextures.add(texture);
 					LOGGER.warn("Failed to load default-pack heart texture {}; falling back to atlas sprites", texture, e);
@@ -487,38 +489,51 @@ public final class HeartsAboveHeadRenderer {
 	}
 
 	/**
-	 * A heart sprite loaded straight from Minecraft's built-in default
-	 * resource pack. {@link ResourceManager#getResourceStack} lists every
-	 * pack's copy top-down (the active pack first), and the bottom-most entry
-	 * is always the built-in default pack — reading that entry pins the look
-	 * to the unmodified default sprites even when the player stacks override
-	 * packs on top. Forced NEAREST magnification and minification (no
-	 * mipmaps): the 9x9 pixel art must stay crisp, while the metadata-less
-	 * default can resolve to a linear sampler.
+	 * Loads a heart sprite straight from Minecraft's built-in default resource
+	 * pack. In Minecraft 26.4.1 {@link ResourceManager#getResourceStack}
+	 * returns the list from low priority to high priority: the built-in
+	 * default pack first, the active resource pack last. The bottom element
+	 * of the stack (the default pack) is therefore {@code getFirst()}, and
+	 * reading it pins the look to the unmodified default sprites even when the
+	 * active resource pack overrides them - the "Standard" (vanilla textures)
+	 * mode always draws the default sprites. An empty stack falls back to
+	 * {@code resourceManager.open(id)}. {@link TextureResources#from2dImage}
+	 * uploads with the NEAREST repeat sampler and no mipmaps: the 9x9 pixel
+	 * art must stay crisp, while the metadata-less default could resolve to a
+	 * linear sampler.
 	 */
-	private static final class DefaultPackTexture extends ReloadableTexture {
-		private DefaultPackTexture(Identifier location) {
-			super(location);
-		}
-
+	private static final class DefaultPackTextureProvider implements TextureProvider<TextureContents, TextureResources> {
 		@Override
-		public TextureContents loadContents(ResourceManager resourceManager) throws IOException {
-			List<Resource> stack = resourceManager.getResourceStack(this.resourceId());
+		public TextureContents prepareState(ResourceManager resourceManager, Identifier id) throws IOException {
+			List<Resource> stack = resourceManager.getResourceStack(id);
 			// An empty stack should not happen for vanilla-owned sprites; fall
 			// back to the ordinary lookup (topmost pack) instead of failing.
 			InputStream stream = stack.isEmpty()
-					? resourceManager.open(this.resourceId())
-					: stack.getLast().open();
+					? resourceManager.open(id)
+					: stack.getFirst().open();
 			try (stream) {
 				return new TextureContents(NativeImage.read(stream), null);
 			}
 		}
 
 		@Override
-		public void apply(TextureContents contents) {
-			super.apply(contents);
-			this.sampler = RenderSystem.getSamplerCache().getSampler(
-					AddressMode.REPEAT, AddressMode.REPEAT, FilterMode.NEAREST, FilterMode.NEAREST, false);
+		public TextureContents missingState() {
+			return TextureContents.createMissing();
+		}
+
+		@Override
+		public TextureResources createTexture(TextureContents contents, Identifier id) {
+			return TextureResources.from2dImage(id::toString, contents.image());
+		}
+
+		@Override
+		public void dumpContents(Identifier id, Path outputDirectory, TextureResources texture) {
+			texture.dumpContents(id, outputDirectory);
+		}
+
+		@Override
+		public void releaseTexture(TextureResources texture) {
+			texture.close();
 		}
 	}
 

@@ -6,13 +6,13 @@
 
 Vanilla-style health hearts above every player's head.
 
-### [Download on Modrinth](https://modrinth.com/mod/heartsplus)
+### [Download from GitHub Releases](https://github.com/serechka/HeartsPlus/releases/latest)
 
-[![Modrinth](https://img.shields.io/badge/dynamic/json?color=1bd96a&label=modrinth&query=%24.title&url=https%3A%2F%2Fapi.modrinth.com%2Fv2%2Fproject%2Fheartsplus&logo=modrinth&style=for-the-badge)](https://modrinth.com/mod/heartsplus)
+[![GitHub Release](https://img.shields.io/github/v/release/serechka/HeartsPlus?style=for-the-badge&logo=github)](https://github.com/serechka/HeartsPlus/releases/latest)
 [![CI Build](https://img.shields.io/github/actions/workflow/status/serechka/HeartsPlus/build.yml?branch=main&logo=github&label=build&style=flat-square)](https://github.com/serechka/HeartsPlus/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
-Client-side. Fabric and NeoForge, Minecraft **1.21 - 26.3**.
+Client-side. Fabric and NeoForge, Minecraft **1.21 - 26.4.1**.
 
 </div>
 
@@ -39,6 +39,8 @@ range, on both loaders:
 
 | Branch | Loader | Game versions |
 |---|---|---|
+| `26.4` | Fabric | 26.4 - 26.4.1 |
+| `neoforge-26.4` | NeoForge | 26.4 - 26.4.1 |
 | `main` | Fabric | 26.1 - 26.3 |
 | `neoforge` | NeoForge | 26.1 - 26.3 |
 | `1.21` | Fabric | 1.21.11 |
@@ -59,7 +61,7 @@ Forge is not planned - each rendering era needs its own port.
 ## Install
 
 1. Install [Cloth Config API](https://modrinth.com/mod/cloth-config) for your game version
-2. Download the HeartsPlus file for your loader and game version from [Modrinth](https://modrinth.com/mod/heartsplus)
+2. Download the HeartsPlus file for your loader and game version from [GitHub Releases](https://github.com/serechka/HeartsPlus/releases/latest)
 3. Fabric builds also need [Fabric API](https://modrinth.com/mod/fabric-api); [Mod Menu](https://modrinth.com/mod/modmenu) adds a settings entry. NeoForge needs nothing else
 4. Put the jars into `mods/`
 

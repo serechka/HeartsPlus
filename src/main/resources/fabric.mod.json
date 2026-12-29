@@ -26,8 +26,8 @@
 		"heartsplus.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": ">=26.1 <26.4",
+		"fabricloader": ">=0.20.0",
+		"minecraft": ">=26.4 <26.5",
 		"java": ">=25",
 		"fabric-api": "*",
 		"cloth-config": "*"

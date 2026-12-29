@@ -2,8 +2,8 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-// One jar covers the whole 26.x line (built against 26.2, verified on 26.1-26.3).
-// mod_version carries the full semver incl. build metadata: heartsplus-0.4.7+26.x-fabric.jar
+// Branch 26.4: built against 26.4.1, covers 26.4 - 26.4.1.
+// mod_version carries the full semver incl. build metadata: heartsplus-1.1.0+26.4-fabric.jar
 version = project.mod_version
 group = project.maven_group
 
