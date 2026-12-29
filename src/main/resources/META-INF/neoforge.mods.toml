@@ -20,14 +20,14 @@ config = "heartsplus.mixins.json"
 [[dependencies.heartsplus]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.heartsplus]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1,26.4)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "CLIENT"
 

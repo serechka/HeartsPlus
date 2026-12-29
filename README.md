@@ -4,101 +4,94 @@
 
 # HeartsPlus
 
-**See every player's health — as vanilla hearts floating above their heads.**
+Vanilla-style health hearts above every player's head.
 
-[![CI Build](https://img.shields.io/github/actions/workflow/status/serechka/HeartsPlus/build.yml?branch=main&logo=github&label=build)](https://github.com/serechka/HeartsPlus/actions/workflows/build.yml)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Game versions](https://img.shields.io/badge/minecraft-26.1%20%E2%80%93%2026.3-blueviolet)](https://modrinth.com/mod/heartsplus)
-[![Mod loader](https://img.shields.io/badge/loader-Fabric-dbd3c3)](https://fabricmc.net)
+### [Download from GitHub Releases](https://github.com/serechka/HeartsPlus/releases/latest)
 
-A lightweight, fully configurable client-side Fabric mod for Minecraft **26.1 – 26.3**.<br/>
-Works in survival, PvP, minigames — anywhere knowing your ally's HP matters.
+[![GitHub Release](https://img.shields.io/github/v/release/serechka/HeartsPlus?style=for-the-badge&logo=github)](https://github.com/serechka/HeartsPlus/releases/latest)
+[![CI Build](https://img.shields.io/github/actions/workflow/status/serechka/HeartsPlus/build.yml?branch=main&logo=github&label=build&style=flat-square)](https://github.com/serechka/HeartsPlus/actions/workflows/build.yml)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+
+Client-side. Fabric and NeoForge, Minecraft **1.21 - 26.4.1**.
 
 </div>
 
----
+![HeartsPlus in action](screenshots/26.x-hearts.png)
 
-## ✨ Features
+## Features
 
-- 💌 **Vanilla-style hearts** above every player — containers, halves and absorption hearts, exactly like your own HUD
-- 🧪 **Status variants** — poisoned, withered and frozen hearts, chosen with the same priority as the vanilla HUD
-- 📚 **Smart stacking** — long health bars wrap into rows of 10 and grow *upward*, never covering nametags
-- 🎨 **Texture source toggle** — take hearts from your active resource pack, or lock them to the classic vanilla look
-- ⚙️ **In-game config screen** — integrates with [Mod Menu](https://modrinth.com/mod/modmenu), or open it with a keybind
-- 🌍 **11 languages** — English, Русский, Українська, 中文, Español, Português (BR), Deutsch, Français, 日本語, 한국어, Italiano
-- 🔆 **Angle-independent shading** — hearts stay perfectly readable from above or below
-- 🪶 **Featherweight** — no dependencies beyond Fabric API, no overhead when no one is around
+- Vanilla hearts above every player: containers, halves, absorption, poisoned, withered and frozen
+- Damage flash and heal pop with vanilla HUD timing
+- Hearts sit above the name tag and follow it in every pose
+- Adjustable opacity for hearts behind walls
+- Texture source: built-in vanilla sprites or the active resource pack
+- Settings on [Cloth Config](https://modrinth.com/mod/cloth-config), 11 languages
+- Render distance up to 2048 blocks; when off or with nobody around, the mod does nothing
 
-## 📸 Screenshot
+> Invisible players show health only while wearing armour, and never through walls. May be against the rules on some servers.
 
-Drop screenshots into the [`screenshots/`](screenshots/) folder and reference
-them here once available:
+![Invisible players: with and without armour](screenshots/invisible-comparison.png)
 
-<!-- ![HeartsPlus in action](screenshots/26.2-pvp.png) -->
+## Versions and branches
 
-## 📥 Installation
+One branch per rendering era - each branch ships one jar covering its whole
+range, on both loaders:
 
-1. Install the [Fabric Loader](https://fabricmc.net/use/) (≥ 0.19.5) for Minecraft 26.1 – 26.3
-2. Drop **HeartsPlus** and [Fabric API](https://modrinth.com/mod/fabric-api) into your `mods/` folder
-3. *(Optional)* Add [Mod Menu](https://modrinth.com/mod/modmenu) for the settings screen
-4. Join a world — hearts appear above other players instantly
+| Branch | Loader | Game versions |
+|---|---|---|
+| `26.4` | Fabric | 26.4 - 26.4.1 |
+| `neoforge-26.4` | NeoForge | 26.4 - 26.4.1 |
+| `main` | Fabric | 26.1 - 26.3 |
+| `neoforge` | NeoForge | 26.1 - 26.3 |
+| `1.21` | Fabric | 1.21.11 |
+| `neoforge-1.21` | NeoForge | 1.21.11 |
+| `1.21.9` | Fabric | 1.21.9 - 1.21.10 |
+| `neoforge-1.21.9` | NeoForge | 1.21.9 - 1.21.10 |
+| `1.21.6` | Fabric | 1.21.6 - 1.21.8 |
+| `neoforge-1.21.6` | NeoForge | 1.21.6 - 1.21.8 |
+| `1.21.4` | Fabric | 1.21.4 - 1.21.5 |
+| `neoforge-1.21.4` | NeoForge | 1.21.4 - 1.21.5 |
+| `1.21.2` | Fabric | 1.21.2 - 1.21.3 |
+| `neoforge-1.21.2` | NeoForge | 1.21.2 - 1.21.3 |
+| `1.21.0` | Fabric | 1.21 - 1.21.1 |
+| `neoforge-1.21.0` | NeoForge | 1.21 - 1.21.1 |
+
+Forge is not planned - each rendering era needs its own port.
+
+## Install
+
+1. Install [Cloth Config API](https://modrinth.com/mod/cloth-config) for your game version
+2. Download the HeartsPlus file for your loader and game version from [GitHub Releases](https://github.com/serechka/HeartsPlus/releases/latest)
+3. Fabric builds also need [Fabric API](https://modrinth.com/mod/fabric-api); [Mod Menu](https://modrinth.com/mod/modmenu) adds a settings entry. NeoForge needs nothing else
+4. Put the jars into `mods/`
 
 > **Multiplayer note:** HeartsPlus is client-side only. Health data comes from what the server
 > already syncs about visible players, so it works on vanilla servers without any server mod.
 
-## ⚙️ Configuration
+## Configuration
 
-Open **Mod Menu → HeartsPlus → ⚙️**, or press the settings keybind (unbound by default).
+Press **H** (or Mod Menu on Fabric). Three tabs:
 
-| Option | Default | Description |
-|---|:---:|---|
-| Health Indicators | ON | Master toggle for the whole mod |
-| Show Above Own Player | OFF | Draw hearts above yourself (visible in F5 / freecam) |
-| Show Invisible Players | OFF | Off = no hearts on invisible players; on = hearts only while they wear armour |
-| Heart Textures | Current | Vanilla = built-in look, Current = your active resource pack |
-| Scale | 1.0 | Heart size, ×0.25 – ×4 |
-| Render Distance | 64 | Maximum distance in blocks, 8 – 128 |
-| Height Offset | 0 | Fine-tune the height above the head, −40 – +40 |
+| Tab | Settings |
+|---|---|
+| **Behavior** | show hearts, show on self, show invisible, animation, render distance |
+| **Appearance** | texture source, scale, see-through opacity |
+| **Position** | height per pose (standing, sneaking, swimming, flight), follow smoothing |
 
 Settings persist to `config/heartsplus.json` and apply instantly.
+The toggle keybind is unbound by default; **H** opens settings.
 
-**Keybinds** (Controls → HeartsPlus):
-| Key | Default | Action |
-|---|:---:|---|
-| Toggle Health Indicators | *unbound* | Quick on/off with an action-bar confirmation |
-| Open HeartsPlus Settings | **H** | Open the config screen |
+## Building from source
 
-## 🔧 Building from source
-
-Requires **JDK 25** (e.g. [Temurin](https://adoptium.net/)):
+Requires JDK 25 (e.g. [Temurin](https://adoptium.net/)):
 
 ```bash
-./gradlew build
+./gradlew build    # on the branch of the era you want to build
 ```
 
-The mod jar appears in `build/libs/`. CI builds every push; pushing a `v*` tag
-creates a GitHub release and publishes to Modrinth automatically.
+`./gradlew runClient` boots a dev client into a test world. In a solo world your
+own hearts are hidden by default - press **H**, enable **Show on Self**, then **F5**.
 
-<details>
-<summary>Supported versions</summary>
+## License
 
-| Branch | Game versions | Status |
-|---|---|---|
-| `main` | 26.1 – 26.3 | actively developed |
-| `1.21` | 1.21.11 | legacy line |
-
-Older versions (1.20 – 1.21.10) and the NeoForge/Forge loaders are on the
-[roadmap](ROADMAP.md) — each Minecraft rendering era needs its own port.
-
-</details>
-
-## 💚 Credits
-
-- **[PlayerHealthIndicators](https://github.com/Gaider10/PlayerHealthIndicators)** by Gaider10 (MIT) — the original inspiration.
-  The heart layout math (rows of ten, row compression, halves) was adapted from it;
-  all HeartsPlus code was written from scratch for the Minecraft 26.x rendering system.
-- Default-texture mode loads its heart sprites straight from Minecraft's own default resource pack.
-
-## 📄 License
-
-[MIT](LICENSE) — free to use, modify and redistribute.
+[MIT](LICENSE) - free to use, modify and redistribute.
