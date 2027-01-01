@@ -44,7 +44,8 @@ public abstract class EntityRendererMixin {
 			holder.heartsplus$update(avatar.getUUID(), avatar.getHealth(), avatar.getMaxHealth(),
 					avatar.getAbsorptionAmount(), isLocalPlayer,
 					avatar.hasEffect(MobEffects.POISON), avatar.hasEffect(MobEffects.WITHER),
-					hasVisibleArmour(avatar), avatar.tickCount, avatar.invulnerableTime > 0,
+					hasVisibleArmour(avatar), avatar.tickCount,
+					((EntityAccessorMixin) (Object) avatar).heartsplus$getInvulnerableTime() > 0,
 					nameTagAttachmentY(avatar, partialTicks));
 		}
 	}
