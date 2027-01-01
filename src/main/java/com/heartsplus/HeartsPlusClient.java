@@ -2,6 +2,7 @@ package com.heartsplus;
 
 import com.heartsplus.render.BlinkTracker;
 import com.heartsplus.render.HeartsAboveHeadRenderer;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -16,10 +17,6 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 public class HeartsPlusClient implements ClientModInitializer {
-	/** GLFW key codes, inlined so the mod does not depend on the LWJGL glfw package. */
-	private static final int KEY_UNKNOWN = -1;
-	private static final int KEY_H = 72;
-
 	private static KeyMapping toggleRenderingKey;
 	private static KeyMapping openSettingsKey;
 
@@ -45,9 +42,9 @@ public class HeartsPlusClient implements ClientModInitializer {
 		KeyMapping.Category category = KeyMapping.Category.register(
 				Identifier.fromNamespaceAndPath(HeartsPlus.MOD_ID, "main"));
 		toggleRenderingKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				"key.heartsplus.toggle", KEY_UNKNOWN, category));
+				"key.heartsplus.toggle", InputConstants.UNKNOWN.getValue(), category));
 		openSettingsKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				"key.heartsplus.settings", KEY_H, category));
+				"key.heartsplus.settings", InputConstants.KEY_H, category));
 
 		// Per-player state is keyed by UUID and must never outlive the play
 		// session: a rejoin hands the same UUID a fresh entity whose tick
