@@ -1,5 +1,6 @@
 package com.heartsplus;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.heartsplus.render.BlinkTracker;
 import com.heartsplus.render.HeartsAboveHeadRenderer;
 import net.minecraft.client.KeyMapping;
@@ -27,10 +28,6 @@ import org.slf4j.Logger;
  */
 @Mod(value = HeartsPlus.MOD_ID, dist = {Dist.CLIENT})
 public class HeartsPlusClient {
-	/** GLFW key codes, inlined so the mod does not depend on the LWJGL glfw package. */
-	private static final int KEY_UNKNOWN = -1;
-	private static final int KEY_H = 72;
-
 	private static final Logger LOGGER = HeartsPlusLog.LOGGER;
 	private static KeyMapping toggleRenderingKey;
 	private static KeyMapping openSettingsKey;
@@ -52,8 +49,8 @@ public class HeartsPlusClient {
 		public void registerKeyMappings(RegisterKeyMappingsEvent event) {
 			KeyMapping.Category category = KeyMapping.Category.register(
 					Identifier.fromNamespaceAndPath(HeartsPlus.MOD_ID, "main"));
-			toggleRenderingKey = new KeyMapping("key.heartsplus.toggle", KEY_UNKNOWN, category);
-			openSettingsKey = new KeyMapping("key.heartsplus.settings", KEY_H, category);
+			toggleRenderingKey = new KeyMapping("key.heartsplus.toggle", InputConstants.UNKNOWN.getValue(), category);
+			openSettingsKey = new KeyMapping("key.heartsplus.settings", InputConstants.KEY_H, category);
 			event.register(toggleRenderingKey);
 			event.register(openSettingsKey);
 		}
