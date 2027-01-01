@@ -3,9 +3,6 @@ package com.heartsplus.render;
 import com.heartsplus.HeartsPlusConfig;
 import com.heartsplus.HeartsPlusLog;
 import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.AddressMode;
-import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.io.IOException;
@@ -492,9 +489,10 @@ public final class HeartsAboveHeadRenderer {
 	 * pack's copy top-down (the active pack first), and the bottom-most entry
 	 * is always the built-in default pack — reading that entry pins the look
 	 * to the unmodified default sprites even when the player stacks override
-	 * packs on top. Forced NEAREST magnification and minification (no
-	 * mipmaps): the 9x9 pixel art must stay crisp, while the metadata-less
-	 * default can resolve to a linear sampler.
+	 * packs on top. The stock ReloadableTexture.apply already selects REPEAT
+	 * with NEAREST magnification and minification and no mip levels for
+	 * metadata-less TextureContents, so no override is needed: the 9x9 pixel
+	 * art stays crisp without relying on the sampler package that moved in 26.3.
 	 */
 	private static final class DefaultPackTexture extends ReloadableTexture {
 		private DefaultPackTexture(Identifier location) {
@@ -512,13 +510,6 @@ public final class HeartsAboveHeadRenderer {
 			try (stream) {
 				return new TextureContents(NativeImage.read(stream), null);
 			}
-		}
-
-		@Override
-		public void apply(TextureContents contents) {
-			super.apply(contents);
-			this.sampler = RenderSystem.getSamplerCache().getSampler(
-					AddressMode.REPEAT, AddressMode.REPEAT, FilterMode.NEAREST, FilterMode.NEAREST, false);
 		}
 	}
 
